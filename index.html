@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無知之幕｜正義模擬器</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #101827;
+  color: #f8fafc;
+  text-align: center;
+  padding: 40px 18px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 36px;
+  letter-spacing: 5px;
+}
+
+.intro {
+  color: #cbd5e1;
+  line-height: 1.9;
+  margin: 24px auto;
+}
+
+button {
+  background: #d6b879;
+  color: #182235;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 35px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 20px;
+}
+
+button:hover { opacity: 0.85; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #243247;
+  padding: 24px 12px;
+  border-radius: 14px;
+  border: 1px solid #46556b;
+}
+
+.card .label {
+  color: #d6b879;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.card .value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.result {
+  display: none;
+}
+
+.question {
+  background: #243247;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 30px;
+  line-height: 1.9;
+}
+
+footer {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 45px;
+}
+
+@media(max-width: 480px) {
+  h1 { font-size: 27px; }
+  .cards { gap: 9px; }
+  .card { padding: 20px 5px; }
+  .card .value { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>無知之幕</h1>
+  <p>VEIL OF IGNORANCE</p>
+
+  <div class="intro">
+    如果你不知道自己將出生在什麼樣的家庭，
+    擁有什麼樣的身分與條件，<br>
+    你會如何設計一個公平的社會？
+    <br><br>
+    現在，請抽取你的角色。
+  </div>
+
+  <button onclick="drawRole()">揭開我的角色</button>
+
+  <div class="result" id="result">
+    <h2>你的隨機角色</h2>
+    <div class="cards" id="cards"></div>
+
+    <div class="question">
+      <h3>思考與討論</h3>
+      如果你不知道自己將成為上述哪一種人，
+      你希望社會建立什麼樣的制度？
+      <br><br>
+      你會如何保障每個人的基本權利？
+    </div>
+
+    <button onclick="drawRole()">重新抽取角色</button>
+  </div>
+
+  <footer>
+    無知之幕｜正義與公平的思考實驗
+  </footer>
+
+</div>
+
+<script>
+const categories = [
+  {
+    name: "性別",
+    options: ["男性", "女性", "非二元性別"]
+  },
+  {
+    name: "族群背景",
+    options: ["多數族群", "少數族群 A", "少數族群 B"]
+  },
+  {
+    name: "性傾向",
+    options: ["異性戀", "同性戀", "雙性戀", "泛性戀"]
+  },
+  {
+    name: "身體狀況",
+    options: ["非身心障礙者", "肢體障礙者", "視覺障礙者", "聽覺障礙者"]
+  },
+  {
+    name: "家庭經濟",
+    options: ["低收入家庭", "中等收入家庭", "高收入家庭"]
+  },
+  {
+    name: "教育資源",
+    options: ["教育資源充足", "教育資源普通", "教育資源有限"]
+  }
+];
+
+function drawRole() {
+  const cards = document.getElementById("cards");
+  cards.innerHTML = "";
+
+  categories.forEach(category => {
+    const randomIndex = Math.floor(
+      Math.random() * category.options.length
+    );
+
+    const value = category.options[randomIndex];
+
+    cards.innerHTML += `
+      <div class="card">
+        <div class="label">${category.name}</div>
+        <div class="value">${value}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("result").style.display = "block";
+}
+</script>
+</body>
+</html>
