@@ -4,17 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>無知之幕｜正義模擬器</title>
+<title>無知之幕｜角色抽籤</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  padding: 35px 18px;
   font-family: Arial, "Noto Sans TC", sans-serif;
   background: #101827;
   color: #f8fafc;
   text-align: center;
-  padding: 40px 18px;
 }
 
 .container {
@@ -23,14 +24,14 @@ body {
 }
 
 h1 {
-  font-size: 36px;
+  font-size: 34px;
   letter-spacing: 5px;
 }
 
 .intro {
   color: #cbd5e1;
   line-height: 1.9;
-  margin: 24px auto;
+  margin: 25px auto;
 }
 
 button {
@@ -38,63 +39,51 @@ button {
   color: #182235;
   border: none;
   border-radius: 10px;
-  padding: 15px 35px;
+  padding: 15px 30px;
   font-size: 17px;
   font-weight: bold;
   cursor: pointer;
   margin: 20px;
 }
 
-button:hover { opacity: 0.85; }
-
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 30px;
+  gap: 13px;
+  margin-top: 25px;
 }
 
 .card {
   background: #243247;
-  padding: 24px 12px;
+  padding: 20px 14px;
   border-radius: 14px;
   border: 1px solid #46556b;
+  text-align: left;
 }
 
-.card .label {
+.label {
   color: #d6b879;
   font-size: 14px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.card .value {
-  font-size: 20px;
+.value {
+  font-size: 19px;
   font-weight: bold;
+  margin-bottom: 9px;
 }
 
-.result {
-  display: none;
-}
-
-.question {
-  background: #243247;
-  padding: 25px;
-  border-radius: 14px;
-  margin-top: 30px;
-  line-height: 1.9;
-}
-
-footer {
-  color: #94a3b8;
+.explanation {
+  color: #cbd5e1;
   font-size: 13px;
-  margin-top: 45px;
+  line-height: 1.7;
 }
 
-@media(max-width: 480px) {
-  h1 { font-size: 27px; }
+@media(max-width:480px) {
+  h1 { font-size: 28px; }
   .cards { gap: 9px; }
-  .card { padding: 20px 5px; }
-  .card .value { font-size: 17px; }
+  .card { padding: 16px 11px; }
+  .value { font-size: 17px; }
 }
 </style>
 </head>
@@ -102,66 +91,86 @@ footer {
 <body>
 <div class="container">
 
-  <h1>無知之幕</h1>
-  <p>VEIL OF IGNORANCE</p>
+<h1>無知之幕</h1>
+<p>VEIL OF IGNORANCE</p>
 
-  <div class="intro">
-    如果你不知道自己將出生在什麼樣的家庭，
-    擁有什麼樣的身分與條件，<br>
-    你會如何設計一個公平的社會？
-    <br><br>
-    現在，請抽取你的角色。
-  </div>
+<div class="intro">
+如果你不知道自己將出生在什麼樣的家庭，<br>
+擁有什麼樣的身分與條件，你會成為什麼樣的人？<br><br>
+現在，請抽取你的角色。
+</div>
 
-  <button onclick="drawRole()">揭開我的角色</button>
+<button onclick="drawRole()">揭開我的角色</button>
 
-  <div class="result" id="result">
-    <h2>你的隨機角色</h2>
-    <div class="cards" id="cards"></div>
-
-    <div class="question">
-      <h3>思考與討論</h3>
-      如果你不知道自己將成為上述哪一種人，
-      你希望社會建立什麼樣的制度？
-      <br><br>
-      你會如何保障每個人的基本權利？
-    </div>
-
-    <button onclick="drawRole()">重新抽取角色</button>
-  </div>
-
-  <footer>
-    無知之幕｜正義與公平的思考實驗
-  </footer>
+<div id="result" style="display:none">
+<h2 style="color:#d6b879">你的隨機角色</h2>
+<div class="cards" id="cards"></div>
+<button onclick="drawRole()">重新抽取角色</button>
+</div>
 
 </div>
 
 <script>
 const categories = [
-  {
-    name: "性別",
-    options: ["男性", "女性", "非二元性別"]
-  },
-  {
-    name: "族群背景",
-    options: ["多數族群", "少數族群 A", "少數族群 B"]
-  },
-  {
-    name: "性傾向",
-    options: ["異性戀", "同性戀", "雙性戀", "泛性戀"]
-  },
-  {
-    name: "身體狀況",
-    options: ["非身心障礙者", "肢體障礙者", "視覺障礙者", "聽覺障礙者"]
-  },
-  {
-    name: "家庭經濟",
-    options: ["低收入家庭", "中等收入家庭", "高收入家庭"]
-  },
-  {
-    name: "教育資源",
-    options: ["教育資源充足", "教育資源普通", "教育資源有限"]
-  }
+{
+name: "性別",
+options: [
+["男性","性別認同為男性。"],
+["女性","性別認同為女性。"],
+["非二元性別","性別認同不完全屬於男性或女性。"]
+]
+},
+{
+name: "族群",
+options: [
+["多數族群","屬於當地人口比例較高的族群。"],
+["少數族群 A","屬於當地人口比例較低的族群。"],
+["少數族群 B","屬於另一個人口比例較低的族群。"]
+]
+},
+{
+name: "性傾向",
+options: [
+["異性戀","主要對不同性別的人產生情感或浪漫吸引。"],
+["同性戀","主要對相同性別的人產生情感或浪漫吸引。"],
+["雙性戀","可能對兩種或多種性別產生吸引。"],
+["泛性戀","對人的吸引不以性別作為限制。"]
+]
+},
+{
+name: "身心狀況",
+options: [
+["身心健全者","目前沒有身心障礙身分。"],
+["肢體障礙者","肢體活動或行動可能需要輔具或環境支持。"],
+["視覺障礙者","視覺功能受到限制，可能需要使用輔具。"],
+["聽覺障礙者","聽力受到限制，可能使用助聽器或手語。"]
+]
+},
+{
+name: "家庭經濟",
+options: [
+["低收入家庭","家庭經濟資源有限，生活支出可能較有壓力。"],
+["中等收入家庭","家庭具有一般程度的經濟資源。"],
+["高收入家庭","家庭具有較充足的經濟資源。"]
+]
+},
+{
+name: "教育資源",
+options: [
+["教育資源充足","能取得較多元的學習資源與教育機會。"],
+["教育資源普通","能取得一般程度的教育資源。"],
+["教育資源有限","取得課外學習或其他教育資源的機會較少。"]
+]
+},
+{
+name: "居住地",
+options: [
+["都市","生活於人口密集、公共設施較集中的地區。"],
+["鄉村","生活於人口密度較低的鄉村地區。"],
+["偏遠地區","交通、醫療或教育資源可能較不便利。"],
+["離島","生活於台灣本島以外的離島地區。"]
+]
+}
 ];
 
 function drawRole() {
@@ -169,22 +178,34 @@ function drawRole() {
   cards.innerHTML = "";
 
   categories.forEach(category => {
-    const randomIndex = Math.floor(
+    const index = Math.floor(
       Math.random() * category.options.length
     );
 
-    const value = category.options[randomIndex];
+    const selected = category.options[index];
 
-    cards.innerHTML += `
-      <div class="card">
-        <div class="label">${category.name}</div>
-        <div class="value">${value}</div>
-      </div>
-    `;
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = category.name;
+
+    const value = document.createElement("div");
+    value.className = "value";
+    value.textContent = selected[0];
+
+    const explanation = document.createElement("div");
+    explanation.className = "explanation";
+    explanation.textContent = selected[1];
+
+    card.append(label, value, explanation);
+    cards.appendChild(card);
   });
 
   document.getElementById("result").style.display = "block";
 }
+
 </script>
 </body>
 </html>
